@@ -47,12 +47,12 @@ context: []
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `marketing-site/` in the skill catalog: implement and activate the reusable workflow, with focused gate/bootstrap/failure tests.
-- [ ] `.marketing/refinement.json`, `.candybars/33god-marketing-refinement*`: configure pipeline/Atlas/Tour discovery and nightly 02:17 America/New_York execution.
-- [ ] `.marketing/check.py`, `mise.toml`: expose existing checks and deployment without wrapping skill management in mise.
-- [ ] `site/`: initial bounded, truth-grounded refinement of front page and Tour.
-- [ ] `README.md`: document current home, source map and operational controls.
-- [ ] Docker compose mount: point at the canonical site checkout; commit and push the exact change.
+- [x] `marketing-site/` in the skill catalog: implement and activate the reusable workflow, with focused gate/bootstrap/failure tests.
+- [x] `.marketing/refinement.json`, `.candybars/33god-marketing-refinement*`: configure pipeline/Atlas/Tour discovery and nightly 02:17 America/New_York execution.
+- [x] `.marketing/check.py`, `mise.toml`: expose existing checks and deployment without wrapping skill management in mise.
+- [x] `site/`: initial bounded, truth-grounded refinement of front page and Tour.
+- [x] `README.md`: document current home, source map and operational controls.
+- [x] Docker compose mount: point at the canonical site checkout; commit and push the exact change.
 - [ ] Register paused, read back, enable and observe the first authorized pass; preserve unrelated policy findings.
 
 **Acceptance Criteria:**
@@ -64,7 +64,11 @@ context: []
 
 - User waived intermediate approvals and taste sign-offs in the request. This spec is local to the site owner, not a parent implementation story.
 - Two disjoint workers own skill-runtime implementation and initial site refinements. Integration owns declarations, activation and hosting.
-- The old bind mount remains readable through Docker although its source directory has moved; HTTP 200 alone does not establish which checkout is live.
+- The old bind mount remained readable through Docker although its source directory had moved; corrected and recreated in DeLoContainers `8798496`. Served manifest and front script byte comparisons passed.
+- Initial site refinement `c4fa0b6` connected each flagship to its Tour beat and removed misleading freshness language. Recovered nightly work `770641f` linked organization tiles to the Tour and removed the unverified claim that a human had seen a new signup. Both are pushed and live.
+- Existing static suite: 617 passed, 75 optional tests skipped. Focused headless Chromium checks at 360×780 and 1440×900 under reduced motion passed organization links, 44px targets, visible keyboard focus, Tour navigation, no overflow and no page errors; detector returned no findings.
+- Candybar registered and enabled at 02:17 America/New_York. First manual attempt failed before inference because the gateway rejects `--run-budget`; shared runner corrected without profile changes. Second attempt `a9d2b121-2648-467e-a93a-e37e15738f73` timed out after 20 minutes. Native session `local-9c2b6226f1770cf4493f7015b753f8a017abfc6e4017cf2bdefaa02a1390001e` admission was terminal/interrupted at 23:42:42 UTC. Recorded counters were 231,867 input and 6,824 output tokens across ten API calls, not the zero shown by the old timeout receipt. No success baseline was created. The remaining runtime task stays open until a complete pass succeeds; no claim of nightly execution proof yet.
+- Candybar doctor introduced no new finding; existing machine timer violations and two unrelated external-job ownership unknowns were preserved. Full platform validate remains blocked by the unrelated git-hooks record path; changed-record validation and Atlas check passed.
 
 ## Verification
 
