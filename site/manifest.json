@@ -135,7 +135,7 @@
         "kicker": "Day one of every project",
         "headline": "PJangler.",
         "headlineTurn": "The project factory.",
-        "line": "One command gives a new project a ticket board, a repo and a project manager. Day one is already done.",
+        "line": "One command sets up a repo, ticket board, skills and hooks. Flume hires the project manager separately.",
         "chips": [
           {
             "icon": "board",
@@ -143,7 +143,7 @@
           },
           {
             "icon": "user",
-            "text": "A project manager, hired by Flume"
+            "text": "Agent hiring stays with Flume"
           },
           {
             "icon": "rocket",
@@ -174,7 +174,7 @@
             },
             {
               "icon": "user",
-              "text": "Project manager hired, via Flume"
+              "text": "PM hiring is a separate Flume step"
             },
             {
               "icon": "book",
@@ -1399,7 +1399,7 @@
       },
       "kicker": "Day one of every project",
       "title": "PJangler. The project factory.",
-      "body": "A project registry and bootstrapper. One command registers a project, binds its ticket board, installs its skills and hooks and makes the first commit, from a shared template. It keeps 55 projects consistent and audits them against parity rules.",
+      "body": "A project registry and bootstrapper. One command registers a project, binds its ticket board, installs its skills and hooks and makes the first commit, from a shared template. Flume handles agent hiring separately. It keeps 55 projects consistent and audits them against parity rules.",
       "tags": [
         "PJANGLER"
       ],
@@ -1411,7 +1411,7 @@
           "Rendered from the CommonProject template",
           "Ticket board created and bound",
           "Git repository and first commit",
-          "Project manager hired, through Flume",
+          "PM hiring is a separate Flume step",
           "Open Notebook created",
           "Launch mode ready · mobile apps"
         ]

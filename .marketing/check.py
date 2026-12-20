@@ -2,8 +2,10 @@
 """Run the existing 33GOD marketing guards against this checkout, not its old home."""
 from __future__ import annotations
 
+import importlib.util
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -16,10 +18,16 @@ def main() -> int:
         print(f"Marketing guard unavailable: {guard}. Set GOD_SOURCE_ROOT to the pipeline checkout.", file=sys.stderr)
         return 2
     env = {**os.environ, "OVERNIGHT_SITE": str(repo / "site")}
-    return subprocess.run(
-        [sys.executable, "-m", "pytest", str(guard), "-q", *sys.argv[1:]],
-        cwd=platform, env=env, check=False,
-    ).returncode
+    args = ["-m", "pytest", str(guard), "-q", *sys.argv[1:]]
+    if importlib.util.find_spec("pytest") is not None:
+        command = [sys.executable, *args]
+    else:
+        mise = shutil.which("mise") or str(Path.home() / ".local/bin/mise")
+        if not Path(mise).is_file():
+            print("pytest is unavailable in this interpreter and the mise launcher is missing.", file=sys.stderr)
+            return 2
+        command = [mise, "exec", "--", "python3", *args]
+    return subprocess.run(command, cwd=platform, env=env, check=False).returncode
 
 
 if __name__ == "__main__":
