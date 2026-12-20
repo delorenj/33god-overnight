@@ -346,7 +346,7 @@ Candybar **`33god-marketing-refinement`** runs at **02:17 America/New_York**, ev
 
 The reusable **`marketing-site`** skill owns the runner and bootstrap for any project's marketing site. This site's pass compares the pipeline feature catalog, Atlas component records, pipeline changelog and store catalog, then sweeps every main section and every Tour beat. It applies Impeccable and the antislop copy/UI/human skills, selects up to three useful improvements, commits and pushes them, and deploys through the existing live mount and cache purge. A full sweep with no worthwhile change is valid; there is no edit quota. It preserves real availability, dated evidence, illustration labels and this site's visual identity.
 
-Execution is bounded, metered and locked per project. Runtime logs and the success baseline stay outside Git. Repeating a successful pass on unchanged sources the same day skips the agent; each new local day intentionally earns a fresh design/copy sweep. A failed run does not consume the success baseline. No second timer or Hermes internal recurring job is installed.
+Execution is bounded, metered and locked per project. The scheduled model judges a prepared content-and-source brief and returns exact edits; the shared driver owns validation, checks, commits, push and deployment. It does not launch an open-ended coding-agent tool loop. Runtime logs and the success baseline stay outside Git. Repeating a successful pass on unchanged sources the same day skips the model; each new local day intentionally earns a fresh design/copy sweep. A failed run does not consume the success baseline. No second timer or Hermes internal recurring job is installed.
 
 ```bash
 candybar show 33god-marketing-refinement
