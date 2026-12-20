@@ -658,7 +658,7 @@
       "placeholder": "you@company.com",
       "button": "Tell me when it opens",
       "note": "I use this address for one thing: telling you when briefings open.",
-      "done": "Got it, you're on the list. Sign-ups ping my phone, so a human has seen yours. I'll write when briefings open.",
+      "done": "Got it, your address is saved. I'll write when briefings open.",
       "watch": "Watch it work in the 3D Factory",
       "sending": "One sec",
       "error": "That didn't go through. Give it a minute and try again.",
@@ -1911,7 +1911,7 @@
         "label": "Work email",
         "placeholder": "you@company.com",
         "button": "Tell me when it opens",
-        "done": "Got it, you're on the list. Sign-ups ping my phone, so a human has seen yours. I'll write when briefings open.",
+        "done": "Got it, your address is saved. I'll write when briefings open.",
         "previewNote": "I use this address for one thing: telling you when briefings open.",
         "sending": "One sec",
         "error": "That didn't go through. Give it a minute and try again."

@@ -226,7 +226,7 @@
     var b = M.beats.filter(function (x) { return x.id === 'org-chart'; })[0];
     var o = F.org, c = b.copy;
     var tiles = c.departments.map(function (d) {
-      return '<li class="dept"><span class="dept__ic">' + ic(o.icons[d.name] || 'cube') + '</span><b>' + esc(d.name) + '</b><span>' + esc(d.dept) + '</span></li>';
+      return '<li class="dept"><a href="tour.html?view=log#org-chart" aria-label="' + esc(t(F.tourDetail, { name: d.name })) + '"><span class="dept__ic">' + ic(o.icons[d.name] || 'cube') + '</span><b>' + esc(d.name) + '</b><span>' + esc(d.dept) + '</span></a></li>';
     }).join('');
     return '<section class="orgband" id="org-band" aria-labelledby="org-h"><div class="orgband__in">' +
       '<p class="kicker">' + esc(o.kicker) + '</p><h2 id="org-h">' + esc(o.title) + '</h2><p class="orgband__line">' + esc(o.line) + '</p>' +
