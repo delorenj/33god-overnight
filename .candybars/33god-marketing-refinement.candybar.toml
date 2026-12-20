@@ -1,0 +1,10 @@
+[candybar]
+name = "33god-marketing-refinement"
+schedule = "17 2 * * *"
+timezone = "America/New_York"
+enabled = false
+
+[candybar.runner]
+kind = "exec"
+argv = ["/usr/bin/python3", "/home/delorenj/.agents/skills/marketing-site/scripts/refine.py", "--repo", "/home/delorenj/code/33GOD/marketing/site", "run"]
+timeout_s = 1800

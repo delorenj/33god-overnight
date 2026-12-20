@@ -1,0 +1,7 @@
+[tasks.check]
+description = "Validate front-page and Tour content, links, copy budgets and scroll score"
+run = "python3 .marketing/check.py"
+
+[tasks.deploy]
+description = "Publish the live-mounted site immediately by purging its CDN cache"
+run = "./purge-cdn.sh"

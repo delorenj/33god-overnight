@@ -1,0 +1,45 @@
+{
+  "name": "33god",
+  "site": "site",
+  "url": "https://33god.delo.sh",
+  "profile": "33god-pm",
+  "timezone": "America/New_York",
+  "context": [".marketing/PROJECT.md"],
+  "sources": [
+    {
+      "name": "pipeline",
+      "path": "~/code/33GOD",
+      "include": ["features.toml", ".gitmodules", "*/README.md", "*/CHANGELOG*.md", "_bmad-output/planning-artifacts/initiatives.md"]
+    },
+    {
+      "name": "atlas",
+      "path": "~/code/33GOD/33god-platform",
+      "include": ["components.yaml", "components/*.yaml", "CHANGELOG.pipeline.md", "changes/*.jsonl"]
+    },
+    {
+      "name": "store",
+      "path": "~/code/storefront/site",
+      "include": ["products.json"]
+    }
+  ],
+  "sections": [
+    {"id": "hero", "description": "Clear platform proposition, status, primary CTA and Tour discovery"},
+    {"id": "pjangler", "description": "Project bootstrap flagship and its deeper Tour section"},
+    {"id": "gateway", "description": "Model routing flagship, factual capability and availability"},
+    {"id": "heyma", "description": "Transcription, translation and dictation flagship"},
+    {"id": "shelf", "description": "Standalone store products, catalog truth and working destinations"},
+    {"id": "flume", "description": "Workforce flagship, onboarding/reviews and deeper Tour"},
+    {"id": "holocene-auto", "description": "In-car flagship, internal-testing status and real demo footage"},
+    {"id": "org-band", "description": "Organization tiles and discoverable component depth"},
+    {"id": "notices", "description": "Concrete source-backed stories and house rules"},
+    {"id": "counts", "description": "Dated measured counts, no invented freshness"},
+    {"id": "briefing", "description": "Working signup, honest promise, keyboard/error/success states"},
+    {"id": "footer", "description": "Useful onward links, Tour and Factory destinations"},
+    {"id": "tour", "description": "Discover and inspect every manifest beat, all linked component deep dives, flow/film/list views and source disclosures"},
+    {"id": "craft", "description": "Phone/desktop hierarchy, readable contrast, reduced motion, purposeful surprise and delight, no gratuitous restyling"}
+  ],
+  "commands": {
+    "check": [["python3", ".marketing/check.py"]],
+    "deploy": [["./purge-cdn.sh"]]
+  }
+}

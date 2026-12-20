@@ -2,7 +2,7 @@
 
 A building with one window per component. Scroll down it, one section at a time, and each department lights up with what it does and a few numbers counted from the real system. The stage is In Development; the page says so and is noindex.
 
-(The folder is still called `overnight/`. It used to tell one night as a story; on 21 Nov 2026 it became a tour, because the story read as a brag reel. Nothing night-shaped is left, and a test keeps it that way.)
+This repository is `delorenj/33god-overnight`, checked out at `~/code/33GOD/marketing/site`. It was extracted from `33god-platform/overnight/` on 20 Dec 2026. The page used to tell one night as a story; on 21 Nov 2026 it became a component tour. That former source path is no longer the hosting target.
 
 **Live (preview, noindex):** https://33god.delo.sh (the front page). The 21-section tour is at https://33god.delo.sh/tour.html.
 
@@ -255,7 +255,7 @@ Any entry in any list in a beat's `copy` (`departments`, `staff`, `figures`, `pa
 ### The guard
 
 - A manifest or score that does not parse now shows a readable panel (file, message, line and column, the offending lines with a caret) instead of a blank page. A manifest that parses but has the wrong shape shows a panel too. Saving the fix publishes it.
-- `cd 33god-platform && python3 -m pytest tests/test_overnight_site.py` parses every JSON file (duplicate keys fail), checks the manifest's shape, that the score's majors match the beats in order, the budgets above and the house rules. It takes under a second. `OVERNIGHT_LAYOUT=1` also drives the film at three viewports and presses through the whole tour (`TestStepping`, at `?pace=0.2`); needs playwright and chromium, about 2.5 minutes. `tests/overnight_score_check.js` (plain node, run from the same file) checks the stations, moves and elevator readout against the real score. `OVERNIGHT_SITE=<dir>` points it at a copy.
+- `python3 .marketing/check.py` (or `mise run check`) points the existing `33god-platform/tests/test_overnight_site.py` guards at this checkout. It parses every JSON file (duplicate keys fail), checks the manifest's shape, that the score's majors match the beats in order, the budgets above and the house rules. It takes under a second. `OVERNIGHT_LAYOUT=1` also drives the film at three viewports and presses through the whole tour (`TestStepping`, at `?pace=0.2`); needs playwright and chromium, about 2.5 minutes. `tests/overnight_score_check.js` (plain node, run from the same file) checks the stations, moves and elevator readout against the real score. `OVERNIGHT_SITE=<dir>` points it at a copy.
 - `?view=flow`, `?view=film` and `?view=log` choose the view. The list view is the tour as a directory: one entry per section, with its real event subjects and no camera. It is no longer a default anywhere: narrow screens and reduced motion open the flow (below), the footer's "Read as list" reaches the list, and its header offers the briefing (on a phone) instead of a button that offers the tour you are on. `?pace=0.25` plays every move four times faster (see "The pace").
 - `site.viewSimulation` ("View as 3D simulation") is a link in the header, next to "View as log", to `site.viewSimulationHref` (`https://manual.delo.sh/sandbox/?walk`: the Factory, a live 3D warehouse of 33GOD, in a new tab). It shows in both views. The header makes room for it by dropping the "In Development" status under 1360px wide and the five nav links under 1210px, so the link is the last thing to go. Under 600px (the phone log view) the header has no room, and the same link sits in the footer. The link points at a published `33god.waybill` of the real archive of 20 Nov 2026 (81,003 events from 41 components); to play another day, publish a new waybill and change the one href. The last section's “Open the 3D Factory” button and the hero's second link use the same href (`{site.viewSimulationHref}` in the copy).
 
@@ -331,7 +331,7 @@ Every field is optional; units are milliseconds unless it says a share. A field 
 | Window activity in the building | Illustration. Which windows light for a section is staged. |
 | Transcript words, speaker names, the translated call | Illustration, written for the page, and the badge says so |
 | The Gateway card's dry pool and new pool | Illustration (the router, roles, pools and counts are real; which pool runs dry is staged) |
-| The briefing form | Lights your window and stores nothing. It says so under the field. |
+| The briefing form | A real sign-up through the shared form-intake service; success lights your window. |
 | “Open the 3D Factory” | The real archive of 20 Nov 2026, played in the Factory at `manual.delo.sh` |
 
 Counting rule: a number that is not in the repo or a dated query does not go on the page. Re-count and re-date a figure when you touch it.
@@ -339,6 +339,23 @@ Counting rule: a number that is not in the repo or a dated query does not go on 
 ## Not built yet
 
 Sound. Keyboard stepping per flagship (Down jumps a beat) is not built on the front page.
+
+## Nightly refinement
+
+Candybar **`33god-marketing-refinement`** runs at **02:17 America/New_York**, every night. Its project declaration is `.candybars/33god-marketing-refinement.candybar.toml`; the source map, section list and commands live in `.marketing/refinement.json`, with the editorial contract in `.marketing/PROJECT.md`.
+
+The reusable **`marketing-site`** skill owns the runner and bootstrap for any project's marketing site. This site's pass compares the pipeline feature catalog, Atlas component records, pipeline changelog and store catalog, then sweeps every main section and every Tour beat. It applies Impeccable and the antislop copy/UI/human skills, selects up to three useful improvements, commits and pushes them, and deploys through the existing live mount and cache purge. A full sweep with no worthwhile change is valid; there is no edit quota. It preserves real availability, dated evidence, illustration labels and this site's visual identity.
+
+Execution is bounded, metered and locked per project. Runtime logs and the success baseline stay outside Git. Repeating a successful pass on unchanged sources the same day skips the agent; each new local day intentionally earns a fresh design/copy sweep. A failed run does not consume the success baseline. No second timer or Hermes internal recurring job is installed.
+
+```bash
+candybar show 33god-marketing-refinement
+candybar history 33god-marketing-refinement -n 5
+candybar pause 33god-marketing-refinement
+candybar resume 33god-marketing-refinement
+```
+
+The user authorized autonomous site edits and deployment, not spending, campaigns, price changes, or credential/permission changes. The pass never implements a pipeline feature merely to support a claim. See `.marketing/PROJECT.md` for section coverage and content rules.
 
 ## Preview locally
 
@@ -351,7 +368,7 @@ cd site && python3 -m http.server 8765   # then open http://localhost:8765
 A saved file is the deploy. The path from the git working tree to a visitor:
 
 ```
-33god-platform/overnight/site/   (bind mount, read-only)
+marketing/site/site/            (canonical main checkout; bind mount, read-only)
   -> 33god-web   nginx:alpine, conf mounted over conf.d/default.conf
   -> Traefik     router god33, headers middleware god33-noindex
   -> cloudflared the *.delo.sh tunnel
