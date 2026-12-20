@@ -177,6 +177,8 @@
     var next = '<a class="next" href="#' + esc(f.next.to) + '">' + esc(t(F.next, { name: f.next.label })) + ' ' + ic('down') + '</a>';
     var videoJump = demoReady(f.piece.video)
       ? '<a class="textlink ex__video-jump" href="#video-f-' + esc(f.id) + '">' + esc(F.videoJump) + ' ' + ic('down') + '</a>' : '';
+    var tourLink = M.beats.some(function (b) { return b.id === f.id; })
+      ? '<a class="textlink" href="tour.html#' + esc(f.id) + '">' + esc(t(F.tourDetail, { name: f.name })) + ' ' + ic('right') + '</a>' : '';
     var ticks = f.id === 'pjangler' ? ' data-ticks="' + f.piece.steps.length + '" data-tick-sel=".check li"' :
       f.id === 'flume' ? ' data-ticks="' + f.piece.pipeline.length + '" data-tick-sel=".pipe li"' :
         f.id === 'holocene-auto' ? ' data-ticks="' + (f.piece.standup.length - 1) + '" data-tick-sel=".standup li:not(.ahead)"' : '';
@@ -187,7 +189,7 @@
       '<div class="ex__stage"><div class="ex__in">' +
       '<div class="ex__copy"><div class="ex__badge"><span class="ex__icon">' + ic(f.icon) + '</span><span class="ex__meta"><span class="ex__num">' + esc(f.num) + '</span><span class="kicker">' + esc(f.kicker) + '</span></span></div>' +
       '<h2 id="h-' + f.id + '">' + esc(f.headline) + ' <em>' + esc(f.headlineTurn) + '</em></h2>' +
-      videoJump + '<p class="ex__line">' + esc(f.line) + '</p>' + chips(f) + '</div>' +
+      videoJump + '<p class="ex__line">' + esc(f.line) + '</p>' + chips(f) + tourLink + '</div>' +
       '<div class="ex__piece">' + pieceHtml(f) + demoAfter(f) + '</div>' +
       '<div class="ex__foot">' + steps + next + '</div>' +
       '</div>' + (morning ? '' : '<div class="ex__sky" aria-hidden="true"></div>') + '</div></section>';
