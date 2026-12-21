@@ -81,7 +81,7 @@
       "kicker": "Codename 33GOD · In Development",
       "title": "A company built",
       "titleTurn": "out of agents.",
-      "line": "Agents get hired, seated and reviewed, like staff. I'm the one human in the building. Here are five departments.",
+      "line": "A development platform staffed by AI agents. They get hired, seated and reviewed like staff. I'm the one human in the building. Meet the five departments.",
       "primary": "Meet the departments",
       "tour": "{site.viewFilm}",
       "tourNote": "The whole building, {total} sections, about two and a half minutes.",
@@ -864,7 +864,7 @@
       "kicker": "Codename 33GOD · In Development",
       "title": "A company,",
       "titleTurn": "staffed by agents.",
-      "body": "33GOD is a building with one window per component. Scroll down it and each one lights up with what it does and, where it can be counted, a dated figure from the system. Agents are hired, seated and reviewed. One human runs the place.",
+      "body": "33GOD is a development platform staffed by AI agents. This tour presents it as a building, with one window per component. Each section explains what a component does and, where measured, gives a dated figure from the system. Agents are hired, seated and reviewed. One human runs the place.",
       "tags": [],
       "staged": false,
       "copy": {
