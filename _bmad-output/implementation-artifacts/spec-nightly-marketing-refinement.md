@@ -2,7 +2,7 @@
 title: 'Nightly marketing refinement, with 33GOD as the first adopter'
 type: 'feature'
 created: '2026-12-20'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 baseline_commit: '879dac98504106a9865e53831337599d0d5d8956'
 context: []
@@ -53,7 +53,7 @@ context: []
 - [x] `site/`: initial bounded, truth-grounded refinement of front page and Tour.
 - [x] `README.md`: document current home, source map and operational controls.
 - [x] Docker compose mount: point at the canonical site checkout; commit and push the exact change.
-- [ ] Register paused, read back, enable and observe the first authorized pass; preserve unrelated policy findings.
+- [x] Register paused, read back, enable and observe the first authorized pass; preserve unrelated policy findings.
 
 **Acceptance Criteria:**
 - Given 33GOD's source declarations, when a nightly pass runs, then all main sections and all Tour beats are in its coverage contract, with source deltas distinguished from live claims.
@@ -70,7 +70,9 @@ context: []
 - Candybar registered and enabled at 02:17 America/New_York. First manual attempt failed before inference because the gateway rejects `--run-budget`; shared runner corrected without profile changes. Second attempt `a9d2b121-2648-467e-a93a-e37e15738f73` timed out after 20 minutes. Native session `local-9c2b6226f1770cf4493f7015b753f8a017abfc6e4017cf2bdefaa02a1390001e` admission was terminal/interrupted at 23:42:42 UTC. Recorded counters were 231,867 input and 6,824 output tokens across ten API calls, not the zero shown by the old timeout receipt. No success baseline was created. The remaining runtime task stays open until a complete pass succeeds; no claim of nightly execution proof yet.
 - Candybar doctor introduced no new finding; existing machine timer violations and two unrelated external-job ownership unknowns were preserved. Full platform validate remains blocked by the unrelated git-hooks record path; changed-record validation and Atlas check passed.
 - Third manual invocation `7d187fcf-9fb0-49a6-a8e5-d90295dee1d7` reached a terminal result in 5m53s but failed because its worker left a copy change uncommitted after using a Python without pytest. It reported 1,024,203 tokens. The site test wrapper now falls back to the mise-managed runtime and passed all 617 static tests from `/usr/bin/python3`; source-backed PJangler/Flume copy correction shipped in `eaee69c`. Candybar was paused to prevent further costly loops.
-- The shared runner is moving to decision/apply: prepared bounded content and source inventory; exact site-local edit plan; driver checks before commit, then push/deploy. This removes the model shell/check/commit handoff and retains full site/Tour coverage. A complete live result is still required before resuming the clock.
+- The shared runner now uses decision/apply: prepared bounded content and source inventory; exact site-local edit plan; driver checks before commit, then push/deploy. This removes the model shell/check/commit handoff. Inventory includes 21 Tour beats, five flagships and 102 changed Atlas component summaries; individual truncation is explicit, and the text-only decision does not claim browser inspection.
+- End-to-end invocation `7cde2576-d3ee-4995-bd9f-ac24ae8cf089` succeeded in 47.854s at 27,480 reported tokens. No tool-use event was reported by the decision session. The driver applied two opening-copy improvements, passed configured checks, committed and pushed `66acdeaa06b3e1a5f4b4fafd75d9c17a90e59922`, purged the CDN and checked both live pages. Served manifest byte equality was independently confirmed.
+- Unchanged repeat `9ffda599-fd00-4211-a722-6fe8eab5216f` succeeded in 90ms at zero tokens. The baseline was created by the real successful pass, never seeded manually. The nightly clock is resumed at 02:17 America/New_York. This proves manual execution of the registered runner; the first scheduled fire has not yet occurred.
 
 ## Verification
 
