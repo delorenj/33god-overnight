@@ -491,7 +491,7 @@
       "title": "A few pieces already ship on their own.",
       "line": "They live in the AutomaticAI store. The platform itself is still in development.",
       "asOf": "Offer as of {date}",
-      "noOffer": "Nothing is for sale yet",
+      "noOffer": "Not on sale yet",
       "newTab": "Opens in a new tab",
       "stamp": "Status and offers are as the store lists them.",
       "next": {
@@ -1433,7 +1433,7 @@
       ],
       "kicker": "Human resources",
       "title": "Flume. A whole HR department, for agents.",
-      "body": "Open a role and Flume fills it: directors, managers, project managers. It onboards each hire, gives them a desk and a title, and reviews how they are doing. A review has three verdicts: in good standing, on notice, unable to assess. The third one is the honest one.",
+      "body": "Open a role and Flume fills it: directors, managers, project managers. It onboards each hire, gives them a desk and a title, and reviews how they are doing. A review has three verdicts: in good standing, on notice, unable to assess. Unable to assess makes uncertainty explicit.",
       "tags": [
         "FLUME"
       ],
@@ -1881,7 +1881,7 @@
             "line": "A tiny timer that pages if Candybar itself stops."
           }
         ],
-        "more": "And more where those came from. 100 components in all.",
+        "more": "And more where those came from. The registry held 100 component records on 21 Nov 2026.",
         "hoverHint": "Hover a window to read its nameplate."
       },
       "log": [
