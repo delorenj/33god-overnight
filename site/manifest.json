@@ -653,7 +653,7 @@
     "ask": {
       "kicker": "In Development",
       "title": "Briefings aren't open yet.",
-      "line": "Leave an address and you'll hear first.",
+      "line": "Leave your email to hear when briefings open.",
       "label": "Work email",
       "placeholder": "you@company.com",
       "button": "Tell me when it opens",
@@ -1907,7 +1907,7 @@
           "href": "{site.viewSimulationHref}",
           "note": "Opens in a new tab."
         },
-        "briefing": "Briefings aren't open yet. Leave an address and you'll hear first.",
+        "briefing": "Briefings aren't open yet. Leave your email to hear when they open.",
         "label": "Work email",
         "placeholder": "you@company.com",
         "button": "Tell me when it opens",
